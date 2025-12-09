@@ -14,7 +14,7 @@ init-tracing-opentelemetry = { path = "../../init-tracing-opentelemetry", featur
   "logfmt",
 ] }
 opentelemetry = { workspace = true }
-prost = "0.13"
+prost = "0.14"
 tokio = { workspace = true, features = ["full"] }
 tonic = { workspace = true, features = ["transport", "router"] }
 tonic-health = { workspace = true }
@@ -26,7 +26,7 @@ tracing = { workspace = true }
 tracing-opentelemetry-instrumentation-sdk = { path = "../../tracing-opentelemetry-instrumentation-sdk" }
 
 [build-dependencies]
-tonic-build = "0.14"
+tonic-prost-build = "0.14"
 
 [[bin]]
 name = "server"

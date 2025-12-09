@@ -5,12 +5,10 @@ use tonic::{transport::Server, Request, Response, Status};
 use tonic_tracing_opentelemetry::middleware::{filters, server};
 
 pub mod generated {
-    //tonic::include_proto!("helloworld");
-    include!("generated/helloworld.rs");
+    tonic::include_proto!("helloworld");
 
     pub(crate) const FILE_DESCRIPTOR_SET: &[u8] =
-        //tonic::include_file_descriptor_set!("helloworld_descriptor");
-        include_bytes!("generated/helloworld_descriptor.bin");
+        tonic::include_file_descriptor_set!("helloworld_descriptor");
 }
 
 #[derive(Default)]

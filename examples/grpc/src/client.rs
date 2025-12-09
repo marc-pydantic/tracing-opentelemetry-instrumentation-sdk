@@ -6,8 +6,7 @@ use tonic_tracing_opentelemetry::middleware::client::OtelGrpcLayer;
 use tower::ServiceBuilder;
 
 pub mod generated {
-    //tonic::include_proto!("helloworld");
-    include!("generated/helloworld.rs");
+    tonic::include_proto!("helloworld");
 }
 
 #[tokio::main]

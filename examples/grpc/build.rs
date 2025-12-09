@@ -1,20 +1,14 @@
+use std::env;
 use std::path::PathBuf;
 
-fn main() {
-    // trigger rebuild if "proto" folder change
-    print!("cargo:rerun-if-changed=./proto");
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    println!("cargo:rerun-if-changed=proto");
 
-    //let out_dir = PathBuf::from(env::var("OUT_DIR").unwrap());
-    let out_dir = PathBuf::from(std::env!("CARGO_MANIFEST_DIR"))
-        .join("src")
-        .join("generated");
-    std::fs::create_dir_all(&out_dir).unwrap();
-
-    tonic_build::configure()
-        .build_client(true)
-        .build_server(true)
+    let out_dir = PathBuf::from(env::var("OUT_DIR").unwrap());
+    
+    tonic_prost_build::configure()
         .file_descriptor_set_path(out_dir.join("helloworld_descriptor.bin"))
-        .out_dir(out_dir)
-        .compile_protos(&["helloworld.proto"], &["proto"])
-        .unwrap();
+        .compile_protos(&["proto/helloworld.proto"], &["proto"])?;
+
+    Ok(())
 }
