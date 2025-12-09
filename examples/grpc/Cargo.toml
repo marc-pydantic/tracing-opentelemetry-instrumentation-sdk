@@ -17,15 +17,16 @@ opentelemetry = { workspace = true }
 prost = "0.13"
 tokio = { workspace = true, features = ["full"] }
 tonic = { workspace = true, features = ["transport", "router"] }
-tonic-health = "0.13"
-tonic-reflection = "0.13"
+tonic-health = { workspace = true }
+tonic-prost = "0.14"
+tonic-reflection = { workspace = true }
 tonic-tracing-opentelemetry = { path = "../../tonic-tracing-opentelemetry" }
 tower = { workspace = true }
 tracing = { workspace = true }
 tracing-opentelemetry-instrumentation-sdk = { path = "../../tracing-opentelemetry-instrumentation-sdk" }
 
 [build-dependencies]
-tonic-build = "0.13"
+tonic-build = "0.14"
 
 [[bin]]
 name = "server"
