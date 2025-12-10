@@ -49,7 +49,7 @@ tonic-health = "0.14"
 tonic-reflection = "0.14"
 tower = { version = "0.5", default-features = false }
 tracing = "0.1"
-tracing-opentelemetry = { git = "https://github.com/marc-pydantic/tracing-opentelemetry.git", branch = "marc/opentelemetry-0.31" }
+tracing-opentelemetry = { git = "https://github.com/pydantic/tracing-opentelemetry.git", branch = "marc/opentelemetry-0.31" }
 
 [profile.dev.package.insta]
 opt-level = 3
